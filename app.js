@@ -4,6 +4,8 @@
       pageTitle: 'అల్లక వారి పెండ్లి పిలుపు · లీలా సౌమ్య ♥ లోహిత్',
       skipLink: 'ప్రధాన విషయానికి వెళ్ళండి',
       thalapatraChant: 'శ్రీ రామా',
+      thalapatraSealTitle: 'అల్లక వారి పెండ్లి పిలుపు',
+      thalapatraSealCta: 'తాళపత్రాన్ని తెరవండి · Tap to Open',
       thalapatraKicker: 'తాళపత్ర శుభలేఖ',
       thalapatraTitle: 'అల్లక వారి పెండ్లి పిలుపు',
       brideShort: 'లీలా సౌమ్య',
@@ -80,6 +82,8 @@
       pageTitle: 'Allaka Vari Pendli Pilupu · Leela Sowmya ♥ Lohith',
       skipLink: 'Skip to main content',
       thalapatraChant: 'Sri Rama',
+      thalapatraSealTitle: 'Allaka Vari Pendli Pilupu',
+      thalapatraSealCta: 'Tap to Unroll Thalapatra',
       thalapatraKicker: 'Sacred Palm-Leaf Scroll',
       thalapatraTitle: 'Allaka Vari Pendli Pilupu',
       brideShort: 'Leela Sowmya',
@@ -162,6 +166,7 @@
 
   const overlay = document.getElementById('thalapatra-overlay');
   const pageShell = document.getElementById('page-shell');
+  const unrollBtn = document.getElementById('unroll-thalapatra-btn');
   const openBtn = document.getElementById('open-invite-btn');
   const mainContent = document.getElementById('main-content');
   const audio = document.getElementById('wedding-audio');
@@ -256,11 +261,16 @@
     );
   });
 
-  // Open Thalapatra Invitation
-  openBtn.addEventListener('click', () => {
+  let autoEnterTimer = null;
+
+  function enterInvitation() {
+    if (autoEnterTimer) {
+      clearTimeout(autoEnterTimer);
+      autoEnterTimer = null;
+    }
     overlay.classList.add('is-closing');
     pageShell.removeAttribute('inert');
-    startMusic();
+    if (!isPlaying) startMusic();
 
     const finishOpen = () => {
       overlay.style.display = 'none';
@@ -272,7 +282,17 @@
     } else {
       setTimeout(finishOpen, 650);
     }
+  }
+
+  // Unroll closed Thalapatra on click, then open wedding invitation
+  unrollBtn.addEventListener('click', () => {
+    overlay.classList.add('is-unrolled');
+    startMusic();
+    autoEnterTimer = setTimeout(enterInvitation, reduceMotion ? 600 : 1700);
   });
+
+  // Allow immediate entry from the unrolled Thalapatra button
+  openBtn.addEventListener('click', enterInvitation);
 
   // Scroll Progress
   const progressBar = document.getElementById('scroll-progress');

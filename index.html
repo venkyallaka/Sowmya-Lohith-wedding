@@ -56,15 +56,22 @@
         </svg>
       </div>
 
-      <!-- Palm Leaf Manuscript Scroll (Thalapatra) -->
-      <div class="thalapatra-scroll">
+      <!-- Palm Leaf Manuscript Scroll (Thalapatra - starts rolled/closed) -->
+      <div class="thalapatra-scroll" id="thalapatra-scroll">
         <div class="scroll-rod scroll-rod-top" aria-hidden="true">
           <span class="rod-cap left"></span>
           <span class="rod-cord"></span>
           <span class="rod-cap right"></span>
         </div>
 
-        <div class="thalapatra-leaf">
+        <!-- Closed Scroll Seal Trigger -->
+        <button type="button" id="unroll-thalapatra-btn" class="thalapatra-seal-btn">
+          <span class="seal-emblem" aria-hidden="true">ॐ</span>
+          <span class="seal-title" data-i18n="thalapatraSealTitle">అల్లక వారి పెండ్లి పిలుపు</span>
+          <span class="seal-cta" data-i18n="thalapatraSealCta">తాళపత్రాన్ని తెరవండి · Tap to Open</span>
+        </button>
+
+        <div class="thalapatra-leaf" id="thalapatra-leaf">
           <div class="thalapatra-border">
             <div class="diya-row" aria-hidden="true">
               <svg class="diya-svg" viewBox="0 0 48 48">
