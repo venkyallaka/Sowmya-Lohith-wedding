@@ -1,29 +1,30 @@
 (function () {
   const translations = {
     te: {
-      pageTitle: 'లీల సౌమ్య ♥ లోహిత్ · శుభ వివాహ ఆహ్వానము',
+      pageTitle: 'అల్లక వారి పెండ్లి పిలుపు · లీలా సౌమ్య ♥ లోహిత్',
       skipLink: 'ప్రధాన విషయానికి వెళ్ళండి',
       thalapatraChant: 'శ్రీ రామా',
       thalapatraKicker: 'తాళపత్ర శుభలేఖ',
-      thalapatraTitle: 'మా ఇంటి పెళ్లి పిలుపు',
-      brideShort: 'లీల సౌమ్య',
+      thalapatraTitle: 'అల్లక వారి పెండ్లి పిలుపు',
+      brideShort: 'లీలా సౌమ్య',
       groomShort: 'లోహిత్',
       thalapatraDate: '12 డిసెంబర్ 2026 · శుభ వివాహం',
       openBtn: 'ఆహ్వానాన్ని చూడండి',
       themeBadge: 'తెలుగు ఇంటి అమ్మాయి',
-      heroKicker: 'శుభమస్తు · అవిఘ్నమస్తు',
-      heroHeading: 'మా వివాహ మహోత్సవానికి మీకు హృదయపూర్వక ఆహ్వానం',
+      heroKicker: 'అల్లక వారి పెండ్లి పిలుపు',
+      heroHeading: 'మా గారాల కుమార్తె వివాహ మహోత్సవానికి మీకు హృదయపూర్వక ఆహ్వానం',
+      heroParentsLine: 'ఆహ్వానించువారు: శ్రీ అల్లక మల్లిఖార్జునరావు & శ్రీమతి శివజ్యోతి దేవి',
       heroDateLine: '12 · 12 · 2026 | శుభముహూర్తం – రాత్రి 04:06',
       heroCaption: 'ఆనందంతో ఒక్కటవుతున్న రెండు హృదయాలు',
       blessingsKicker: 'దైవాశీస్సులు',
       blessingsTitle: 'శ్రీ గణేశాయ నమః',
       slokaText: 'వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ | నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ||',
-      blessingsBody: 'శ్రీ సీతారామచంద్ర స్వామి వారి దివ్య ఆశీస్సులతో మరియు మా పెద్దల దీవెనలతో, మా ఇంట జరుగనున్న శుభ వివాహ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.',
+      blessingsBody: 'శ్రీ సీతారామచంద్ర స్వామి వారి దివ్య ఆశీస్సులతో, అల్లక మల్లిఖార్జునరావు - శివజ్యోతి దేవి దంపతులము మా కుమార్తె శుభ వివాహ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.',
       coupleKicker: 'శుభ పరిణయ బంధం',
       coupleTitle: 'వధూవరుల పరిచయం',
       brideLabel: 'వధువు',
-      brideFullName: 'చి. లీల సౌమ్య',
-      brideFamily: 'తెలుగు ఇంటి సంప్రదాయం మరియు ఆత్మీయతల మధ్య పెరిగిన మా గారాల పుత్రిక.',
+      brideFullName: 'చి. లీలా సౌమ్య',
+      brideFamily: 'తండ్రి: శ్రీ అల్లక మల్లిఖార్జునరావు · తల్లి: శ్రీమతి శివజ్యోతి దేవి గార్ల సుపుత్రిక.',
       groomLabel: 'వరుడు',
       groomFullName: 'చి. లోహిత్ నాగ పట్టాభి',
       groomFamily: 'సంస్కారవంతమైన కుటుంబం నుండి వచ్చిన మా అల్లుడు.',
@@ -67,49 +68,39 @@
       mapBtnReception: 'రిసెప్షన్ వేదిక మ్యాప్ చూడండి',
       galleryKicker: 'మధుర స్మృతులు',
       closingTitle: 'మీ రాకే మా ఆనందం',
-      closingBody: 'మీరు మీ కుటుంబ సమేతంగా విచ్చేసి, నూతన వధూవరులను ఆశీర్వదించి మా ఆనందాన్ని రెట్టింపు చేయాలని హృదయపూర్వకంగా కోరుకుంటున్నాము.',
-      familySign: 'మీ ఆత్మీయ ఆహ్వానం — ఇరు కుటుంబాల వారు',
-      rsvpTitle: 'మీ ఆగమన సందేశం & ఆశీస్సులు',
-      rsvpNameLabel: 'మీ పేరు',
-      rsvpNamePlaceholder: 'ఉదా: శ్రీనివాస్ రావు',
-      rsvpEventLabel: 'హాజరయ్యే వేడుక',
-      rsvpOptBoth: 'వివాహం & రిసెప్షన్ రెండింటికీ',
-      rsvpOptWedding: 'వివాహం (12 డిసెంబర్ - జంగారెడ్డిగూడెం)',
-      rsvpOptReception: 'రిసెప్షన్ (15 డిసెంబర్ - ద్రాక్షారామం)',
-      rsvpSubmit: 'ఆశీస్సులు పంపండి',
-      shareBtn: 'వాట్సాప్‌లో షేర్ చేయండి',
-      footerNote: 'శుభ వివాహ ఆహ్వానం · 12.12.2026',
-      rsvpThanks: 'ధన్యవాదాలు {name} గారు! మీ ఆశీస్సులు మాకు ఎంతో ఆనందాన్నిచ్చాయి.',
-      shareText: 'చి. లీల సౌమ్య ♥ చి. లోహిత్ శుభ వివాహ ఆహ్వానం (12 డిసెంబర్ 2026). ఆహ్వానాన్ని చూడండి: ',
+      closingBody: 'మీరు మీ కుటుంబ సమేతంగా విచ్చేసి, మా కుమార్తె చి. లీలా సౌమ్య మరియు చి. లోహిత్ నాగ పట్టాభిలను ఆశీర్వదించి మా ఆనందాన్ని రెట్టింపు చేయాలని హృదయపూర్వకంగా కోరుకుంటున్నాము.',
+      familySign: 'మీ ఆత్మీయ ఆహ్వానం — శ్రీ అల్లక మల్లిఖార్జునరావు & శ్రీమతి శివజ్యోతి దేవి',
+      footerNote: 'అల్లక వారి పెండ్లి పిలుపు · 12.12.2026',
       musicPauseLabel: 'సంగీతాన్ని ఆపండి',
       musicPlayLabel: 'సంగీతాన్ని ప్లే చేయండి',
       petalsPauseLabel: 'పూల వర్షాన్ని ఆపండి',
       petalsPlayLabel: 'పూల వర్షాన్ని ప్రారంభించండి'
     },
     en: {
-      pageTitle: 'Leela Sowmya ♥ Lohith · Wedding Invitation',
+      pageTitle: 'Allaka Vari Pendli Pilupu · Leela Sowmya ♥ Lohith',
       skipLink: 'Skip to main content',
       thalapatraChant: 'Sri Rama',
       thalapatraKicker: 'Sacred Palm-Leaf Scroll',
-      thalapatraTitle: 'Our Home Wedding Invitation',
+      thalapatraTitle: 'Allaka Vari Pendli Pilupu',
       brideShort: 'Leela Sowmya',
       groomShort: 'Lohith',
       thalapatraDate: '12 December 2026 · Auspicious Wedding',
       openBtn: 'Open Invitation',
       themeBadge: 'Telugu Inti Ammayi',
-      heroKicker: 'Shubhamastu · Avighnamastu',
-      heroHeading: 'We warmly invite you to celebrate our wedding ceremony',
+      heroKicker: 'Allaka Vari Pendli Pilupu',
+      heroHeading: 'With joyful hearts, we invite you to celebrate the wedding of our beloved daughter',
+      heroParentsLine: 'Invited by: Sri Allaka Mallikharjuna Rao & Smt. Sivajyothi Devi',
       heroDateLine: '12 · 12 · 2026 | Muhurtham – 04:06 AM (Night)',
       heroCaption: 'Two hearts uniting in grace and tradition',
       blessingsKicker: 'Divine Blessings',
       blessingsTitle: 'Sri Ganeshaya Namah',
       slokaText: 'Vakratunda Mahakaya Suryakoti Samaprabha | Nirvighnam Kuru Me Deva Sarva Karyeshu Sarvada ||',
-      blessingsBody: 'With the divine blessings of Lord Sri Sita Ramachandra Swamy and our beloved elders, we joyfully invite you and your family to grace our wedding celebrations.',
+      blessingsBody: 'With the divine blessings of Lord Sri Sita Ramachandra Swamy, we — Allaka Mallikharjuna Rao & Smt. Sivajyothi Devi — warmly invite you and your family to bless our daughter on her wedding day.',
       coupleKicker: 'Sacred Union',
       coupleTitle: 'Bride & Groom',
       brideLabel: 'Bride',
       brideFullName: 'Chi. Leela Sowmya',
-      brideFamily: 'Brought up with grace, warmth, and timeless Telugu household values.',
+      brideFamily: 'Beloved daughter of Sri Allaka Mallikharjuna Rao & Smt. Sivajyothi Devi.',
       groomLabel: 'Groom',
       groomFullName: 'Chi. Lohith Naga Pattabhi',
       groomFamily: 'Guided by tradition, kindness, and family values.',
@@ -153,20 +144,9 @@
       mapBtnReception: 'Open Reception Venue in Maps',
       galleryKicker: 'Cherished Moments',
       closingTitle: 'Your Presence Is Our Joy',
-      closingBody: 'Please join us with your family to bless the newlyweds and make this auspicious celebration truly memorable.',
-      familySign: 'Warmly invited by Both Families',
-      rsvpTitle: 'Send Your Blessings & RSVP',
-      rsvpNameLabel: 'Your Name',
-      rsvpNamePlaceholder: 'e.g. Srinivas Rao',
-      rsvpEventLabel: 'Attending',
-      rsvpOptBoth: 'Both Wedding & Reception',
-      rsvpOptWedding: 'Wedding (12 Dec - Jangareddigudem)',
-      rsvpOptReception: 'Reception (15 Dec - Draksharamam)',
-      rsvpSubmit: 'Send Blessings',
-      shareBtn: 'Share on WhatsApp',
-      footerNote: 'Wedding Invitation · 12.12.2026',
-      rsvpThanks: 'Thank you, {name}! Your warm wishes mean the world to both families.',
-      shareText: 'You are cordially invited to the wedding of Leela Sowmya ♥ Lohith (12 Dec 2026). View invitation: ',
+      closingBody: 'Please join us with your family to bless our daughter Chi. Leela Sowmya & Chi. Lohith Naga Pattabhi and make this auspicious celebration truly memorable.',
+      familySign: 'Warmly invited by Sri Allaka Mallikharjuna Rao & Smt. Sivajyothi Devi',
+      footerNote: 'Allaka Vari Pendli Pilupu · 12.12.2026',
       musicPauseLabel: 'Pause wedding music',
       musicPlayLabel: 'Play wedding music',
       petalsPauseLabel: 'Pause falling petals',
@@ -189,9 +169,6 @@
   const petalsBtn = document.getElementById('petals-btn');
   const petalsLayer = document.getElementById('petals-layer');
   const langButtons = document.querySelectorAll('.lang-btn');
-  const shareBtn = document.getElementById('whatsapp-share-btn');
-  const rsvpForm = document.getElementById('rsvp-form');
-  const rsvpStatus = document.getElementById('rsvp-status');
 
   let isPlaying = false;
   let petalsPaused = false;
@@ -213,11 +190,6 @@
       }
     });
 
-    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-      const key = el.dataset.i18nPlaceholder;
-      if (dict[key] !== undefined) el.placeholder = dict[key];
-    });
-
     langButtons.forEach((btn) => {
       const active = btn.dataset.lang === lang;
       btn.classList.toggle('active', active);
@@ -226,9 +198,6 @@
 
     musicBtn.setAttribute('aria-label', isPlaying ? dict.musicPauseLabel : dict.musicPlayLabel);
     petalsBtn.setAttribute('aria-label', petalsPaused ? dict.petalsPlayLabel : dict.petalsPauseLabel);
-
-    const shareUrl = encodeURIComponent(dict.shareText + window.location.href);
-    shareBtn.href = `https://wa.me/?text=${shareUrl}`;
 
     try {
       localStorage.setItem('sowmya_lohith_lang', lang);
@@ -361,15 +330,6 @@
   }
   tickCountdown();
   setInterval(tickCountdown, 1000);
-
-  // RSVP Form
-  rsvpForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const guestName = document.getElementById('guest-name').value.trim();
-    if (!guestName) return;
-    rsvpStatus.textContent = translations[currentLang].rsvpThanks.replace('{name}', guestName);
-    rsvpForm.reset();
-  });
 
   // Initialize language
   applyLanguage(currentLang);

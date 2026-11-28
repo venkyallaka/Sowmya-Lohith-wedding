@@ -505,6 +505,13 @@ img {
   color: var(--gold);
 }
 
+.hero-parents-line {
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
 .hero-date-pill {
   display: inline-block;
   margin: 0 0 26px;
@@ -981,7 +988,18 @@ img {
 }
 
 .brand-credit {
-  font-size: 0.84rem;
+  font-size: 0.88rem;
+}
+
+.brand-link {
+  color: var(--maroon);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brand-link:hover {
+  color: var(--maroon-deep);
 }
 
 /* SCROLL REVEAL */
