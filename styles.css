@@ -451,7 +451,8 @@ img {
 }
 
 .theme-badge::before {
-  content: "🪷";
+  content: "❖";
+  color: var(--gold);
   font-size: 1rem;
 }
 
@@ -520,6 +521,18 @@ img {
 }
 
 .float-btn.is-muted .icon-sound-off {
+  display: block;
+}
+
+.float-btn .icon-scroll-play {
+  display: none;
+}
+
+.float-btn.is-paused .icon-scroll-pause {
+  display: none;
+}
+
+.float-btn.is-paused .icon-scroll-play {
   display: block;
 }
 

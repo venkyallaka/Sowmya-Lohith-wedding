@@ -12,7 +12,7 @@
       groomShort: 'లోహిత్',
       thalapatraDate: '12 డిసెంబర్ 2026 · శుభ వివాహం',
       openBtn: 'ఆహ్వానాన్ని చూడండి',
-      themeBadge: 'తెలుగు ఇంటి అమ్మాయి',
+      themeBadge: 'అల్లక వారి పెండ్లి పిలుపు',
       heroKicker: 'అల్లక వారి పెండ్లి పిలుపు',
       heroHeading: 'మా గారాల కుమార్తె వివాహ మహోత్సవానికి మీకు హృదయపూర్వక ఆహ్వానం',
       heroParentsLine: 'ఆహ్వానించువారు: శ్రీ అల్లక మల్లిఖార్జునరావు & శ్రీమతి శివజ్యోతి దేవి',
@@ -83,7 +83,9 @@
       musicPauseLabel: 'సంగీతాన్ని ఆపండి',
       musicPlayLabel: 'సంగీతాన్ని ప్లే చేయండి',
       petalsPauseLabel: 'పూల వర్షాన్ని ఆపండి',
-      petalsPlayLabel: 'పూల వర్షాన్ని ప్రారంభించండి'
+      petalsPlayLabel: 'పూల వర్షాన్ని ప్రారంభించండి',
+      scrollPauseLabel: 'ఆటో స్క్రోల్ ఆపండి',
+      scrollPlayLabel: 'ఆటో స్క్రోల్ ప్రారంభించండి'
     },
     en: {
       pageTitle: 'Allaka Vari Pendli Pilupu · Leela Sowmya ♥ Lohith',
@@ -97,7 +99,7 @@
       groomShort: 'Lohith',
       thalapatraDate: '12 December 2026 · Auspicious Wedding',
       openBtn: 'Open Invitation',
-      themeBadge: 'Telugu Inti Ammayi',
+      themeBadge: 'Allaka Vari Pendli Pilupu',
       heroKicker: 'Allaka Vari Pendli Pilupu',
       heroHeading: 'With joyful hearts, we invite you to celebrate the wedding of our beloved daughter',
       heroParentsLine: 'Invited by: Sri Allaka Mallikharjuna Rao & Smt. Sivajyothi Devi',
@@ -168,7 +170,9 @@
       musicPauseLabel: 'Pause wedding music',
       musicPlayLabel: 'Play wedding music',
       petalsPauseLabel: 'Pause falling petals',
-      petalsPlayLabel: 'Resume falling petals'
+      petalsPlayLabel: 'Resume falling petals',
+      scrollPauseLabel: 'Pause auto-scroll',
+      scrollPlayLabel: 'Resume auto-scroll'
     }
   };
 
@@ -186,11 +190,15 @@
   const audio = document.getElementById('wedding-audio');
   const musicBtn = document.getElementById('music-btn');
   const petalsBtn = document.getElementById('petals-btn');
+  const autoScrollBtn = document.getElementById('autoscroll-btn');
   const petalsLayer = document.getElementById('petals-layer');
   const langButtons = document.querySelectorAll('.lang-btn');
 
   let isPlaying = false;
   let petalsPaused = false;
+  let autoScrollActive = false;
+  let autoScrollRaf = null;
+  let lastScrollTs = 0;
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -217,6 +225,7 @@
 
     musicBtn.setAttribute('aria-label', isPlaying ? dict.musicPauseLabel : dict.musicPlayLabel);
     petalsBtn.setAttribute('aria-label', petalsPaused ? dict.petalsPlayLabel : dict.petalsPauseLabel);
+    autoScrollBtn.setAttribute('aria-label', autoScrollActive ? dict.scrollPauseLabel : dict.scrollPlayLabel);
 
     try {
       localStorage.setItem('sowmya_lohith_lang', lang);
@@ -275,6 +284,58 @@
     );
   });
 
+  // Slow-motion auto-scroller
+  function stopAutoScroll() {
+    autoScrollActive = false;
+    if (autoScrollRaf) {
+      cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = null;
+    }
+    autoScrollBtn.classList.add('is-paused');
+    autoScrollBtn.setAttribute('aria-label', translations[currentLang].scrollPlayLabel);
+  }
+
+  function stepAutoScroll(ts) {
+    if (!autoScrollActive) return;
+    if (!lastScrollTs) lastScrollTs = ts;
+    const dt = Math.min(ts - lastScrollTs, 64);
+    lastScrollTs = ts;
+
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= maxScroll - 2) {
+      stopAutoScroll();
+      return;
+    }
+
+    window.scrollTo({ top: window.scrollY + (dt * 0.036), behavior: 'instant' });
+    autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+  }
+
+  function startAutoScroll() {
+    if (reduceMotion) {
+      stopAutoScroll();
+      return;
+    }
+    autoScrollActive = true;
+    lastScrollTs = 0;
+    autoScrollBtn.classList.remove('is-paused');
+    autoScrollBtn.setAttribute('aria-label', translations[currentLang].scrollPauseLabel);
+    autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+  }
+
+  autoScrollBtn.addEventListener('click', () => {
+    if (autoScrollActive) stopAutoScroll();
+    else startAutoScroll();
+  });
+
+  ['wheel', 'touchstart', 'pointerdown'].forEach((evt) => {
+    window.addEventListener(evt, (e) => {
+      if (autoScrollActive && !autoScrollBtn.contains(e.target)) {
+        stopAutoScroll();
+      }
+    }, { passive: true });
+  });
+
   let autoEnterTimer = null;
 
   function enterInvitation() {
@@ -288,7 +349,12 @@
 
     const finishOpen = () => {
       overlay.style.display = 'none';
-      mainContent.focus();
+      mainContent.focus({ preventScroll: true });
+      if (!reduceMotion) {
+        setTimeout(startAutoScroll, 650);
+      } else {
+        stopAutoScroll();
+      }
     };
 
     if (reduceMotion || overlay.getAnimations().length === 0) {
